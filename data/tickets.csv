@@ -1,0 +1,28 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9876500011,2026-12-11T15:45:33,email,Following up again — please share my AWB for DB10231,open
+T504,9893926371,2026-12-07T11:31:33,email,"It's been over a week, still showing in transit!",open
+T505,9895899313,2026-11-18T18:34:33,whatsapp,Need update on my order ASAP,open
+T506,9899991136,2026-11-27T10:07:33,email,"Delivery boy didn't call and marked returned, please help",open
+T507,9899991136,2026-11-27T13:07:33,whatsapp,Still waiting for a reply on my previous message!,open
+T508,9816990811,2026-11-27T11:31:33,email,"Order hasn't arrived yet, please share tracking link",open
+T509,9830182766,2026-11-23T08:08:33,email,"It's been over a week, still showing in transit!",open
+T510,9887049595,2026-11-25T19:48:33,instagram,Package says delivered but I haven't received it,open
+T511,9887049595,2026-11-25T22:48:33,whatsapp,Still waiting for a reply on my previous message!,open
+T512,9877349752,2026-11-18T18:58:33,email,"Delivery boy didn't call and marked returned, please help",open
+T513,9831980274,2026-12-05T18:59:33,email,where is my order??,open
+T514,9840281491,2026-12-08T23:41:33,email,where is my order??,open
+T515,9895199362,2026-11-20T06:22:33,email,"Order hasn't arrived yet, please share tracking link",open
+T516,9889212676,2026-11-25T05:05:33,email,where is my order??,open
+T517,9875041510,2026-11-29T13:24:33,email,"Delivery boy didn't call and marked returned, please help",open
+T518,9814216175,2026-12-08T05:18:33,instagram,Can you check when my cold brew will be delivered?,open
+T519,9881688860,2026-11-30T15:58:33,instagram,Can you check when my cold brew will be delivered?,open
+T520,9872415804,2026-12-03T07:42:33,whatsapp,"Delivery boy didn't call and marked returned, please help",open
+T521,9882613940,2026-12-03T01:13:33,instagram,Can you check when my cold brew will be delivered?,open
+T522,9820298660,2026-11-30T06:14:33,instagram,where is my order??,closed
+T523,9812614124,2026-12-11T15:48:33,email,where is my order??,closed
+T524,9819584466,2026-12-05T03:20:33,email,where is my order??,closed
+T525,9832321899,2026-12-11T20:45:33,whatsapp,"It's been over a week, still showing in transit!",closed
+T526,9819339597,2026-11-21T03:43:33,instagram,"Order hasn't arrived yet, please share tracking link",closed
+T527,9827013243,2026-12-08T01:32:33,email,"It's been over a week, still showing in transit!",closed

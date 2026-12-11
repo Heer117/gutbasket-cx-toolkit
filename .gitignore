@@ -1,0 +1,30 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Python & Test Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated Databases & Local Caches
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+brew_buddy/cache.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

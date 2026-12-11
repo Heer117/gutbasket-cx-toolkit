@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gutbasket CX Toolkit — Order Desk &amp; Brew Buddy</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">DB</span>
+        <div>
+          <h1>Gutbasket CX Toolkit</h1>
+          <p class="subtitle">Daily Brew Internal Support &amp; AI Assistant</p>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="order-desk" type="button">Order Desk</button>
+        <button class="tab" data-tab="brew-buddy" type="button">Brew Buddy</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ORDER DESK TAB -->
+    <section id="tab-order-desk" class="tab-panel active">
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card"><span class="stat-label">Total Orders</span><strong id="stat-orders">—</strong></div>
+        <div class="stat-card"><span class="stat-label">Open Tickets</span><strong id="stat-tickets">—</strong></div>
+        <div class="stat-card warn"><span class="stat-label">Shipped &gt; 7 Days</span><strong id="stat-delayed">—</strong></div>
+        <div class="stat-card alert"><span class="stat-label">Multi-Ticket Customers</span><strong id="stat-multi">—</strong></div>
+      </div>
+
+      <div class="card">
+        <h2>Order Lookup</h2>
+        <p class="muted">Search by phone number (e.g. <code>9876500011</code>), order ID (<code>DB10231</code>), or AWB (<code>DL883201</code>).</p>
+        <form id="search-form" class="search-bar">
+          <input id="search-input" type="text" placeholder="Enter phone, order ID, or AWB..." autocomplete="off" />
+          <button type="submit" class="btn-primary">Search</button>
+          <button type="button" id="clear-search" class="btn-secondary">Clear</button>
+        </form>
+        <div id="search-results"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <h2>Open Support Tickets</h2>
+          <span class="muted" id="ticket-count-label">Loading...</span>
+        </div>
+        <div id="tickets-list" class="tickets-list"></div>
+      </div>
+    </section>
+
+    <!-- BREW BUDDY TAB -->
+    <section id="tab-brew-buddy" class="tab-panel">
+      <div class="card">
+        <h2>Brew Buddy — Optimized AI Assistant</h2>
+        <p class="muted">Uses order-status fast path (0 tokens), response cache, BM25 top-3 retrieval, and Groq model routing.</p>
+        <div class="quick-prompts">
+          <button type="button" class="chip" data-q="How do I make cold brew at home?">How do I make cold brew?</button>
+          <button type="button" class="chip" data-q="cold brew kitne din chalega?">cold brew kitne din chalega?</button>
+          <button type="button" class="chip" data-q="My order hasn't arrived yet, where is it?">Where is my order?</button>
+          <button type="button" class="chip" data-q="Is it okay to drink coffee during pregnancy?">Pregnancy safety</button>
+        </div>
+        <form id="bb-form" class="search-bar">
+          <input id="bb-input" type="text" placeholder="Ask Brew Buddy a customer question..." autocomplete="off" />
+          <button type="submit" class="btn-primary">Ask</button>
+        </form>
+        <div id="bb-output"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
