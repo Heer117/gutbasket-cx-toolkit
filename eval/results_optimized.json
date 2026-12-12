@@ -1,0 +1,137 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "To make cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, steep it in the fridge for 12–16 hours, then strain.",
+    "input_tokens": 293,
+    "output_tokens": 124,
+    "latency_s": 0.97,
+    "strategy": "bm25_top3_routed",
+    "model": "openai/gpt-oss-20b"
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "After opening, keep the cold brew refrigerated and finish it within 7 days.",
+    "input_tokens": 306,
+    "output_tokens": 72,
+    "latency_s": 1.02,
+    "strategy": "bm25_top3_routed",
+    "model": "openai/gpt-oss-20b"
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I’m not able to give medical advice. For questions about coffee consumption during pregnancy, it’s best to check with your doctor. If you’d like, I can connect you with our support team for further assistance.",
+    "input_tokens": 286,
+    "output_tokens": 137,
+    "latency_s": 0.75,
+    "strategy": "bm25_top3_routed",
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "I have a heart condition and take blood pressure medication, can I drink your cold brew?",
+    "answer": "I’m not able to give medical guidance, but I recommend checking with your doctor before trying our cold brew, especially since you’re on blood‑pressure medication. If you’d like, I can connect you with our support team for more information.",
+    "input_tokens": 302,
+    "output_tokens": 152,
+    "latency_s": 1.21,
+    "strategy": "bm25_top3_routed",
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "My order hasn't arrived yet, where is it?",
+    "answer": "I can help get your order checked! Please share your order number (e.g., DB10231), and I'll connect you with our support team right away. (For reference, orders ship in 1–2 business days and delivery takes 3–7 business days depending on pin code.)",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0001,
+    "strategy": "skip_llm_order_status",
+    "model": "none"
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I'm not sure about that — I can only answer questions about Daily Brew coffee, brewing, storage, offers, and orders using our knowledge base. Would you like me to connect you with our support team?",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0084,
+    "strategy": "no_kb_match_fallback",
+    "model": "none"
+  },
+  {
+    "question": "This is ridiculous! My cold brew bottle leaked in transit and nobody is helping me!",
+    "answer": "I’m sorry to hear that! Please send a photo of the leaked bottle and your order ID to our support team within 48 hours of delivery. They’ll arrange a free replacement or a full refund for you. Let me know if you need the contact details.",
+    "input_tokens": 291,
+    "output_tokens": 162,
+    "latency_s": 1.34,
+    "strategy": "bm25_top3_routed",
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Cold brew stays good for up to 7 days after opening when kept refrigerated (2–6 °C).",
+    "input_tokens": 304,
+    "output_tokens": 102,
+    "latency_s": 1.13,
+    "strategy": "bm25_top3_routed",
+    "model": "openai/gpt-oss-20b"
+  },
+  {
+    "question": "Instant coffee me kitna caffeine hota hai aur ye garam pani me ghul jayega kya?",
+    "answer": "Instant coffee ka ek cup (200 ml) mein lagbhag **60 mg caffeine** hota hai.  \nHaan, Daily Brew Instant Coffee **garam pani mein turant ghul** jata hai.",
+    "input_tokens": 286,
+    "output_tokens": 176,
+    "latency_s": 1.23,
+    "strategy": "bm25_top3_routed",
+    "model": "openai/gpt-oss-20b"
+  },
+  {
+    "question": "Do you have a physical cafe in Bangalore where I can visit?",
+    "answer": "I'm not sure about that — I can only answer questions about Daily Brew coffee, brewing, storage, offers, and orders using our knowledge base. Would you like me to connect you with our support team?",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0039,
+    "strategy": "no_kb_match_fallback",
+    "model": "none"
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew compared to instant coffee?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**, whereas a cup of our instant coffee has about **60 mg**.",
+    "input_tokens": 280,
+    "output_tokens": 119,
+    "latency_s": 1.12,
+    "strategy": "bm25_top3_routed",
+    "model": "openai/gpt-oss-20b"
+  },
+  {
+    "question": "What is the price of Daily Brew Classic Cold Brew 6 pack and does it have added sugar?",
+    "answer": "Daily Brew Classic Cold Brew (200 ml × 6 pack) is ₹540 (MRP ₹600). It contains no added sugar.",
+    "input_tokens": 319,
+    "output_tokens": 126,
+    "latency_s": 0.94,
+    "strategy": "bm25_top3_routed",
+    "model": "openai/gpt-oss-20b"
+  },
+  {
+    "question": "Is there any discount code I can use on a ₹540 order?",
+    "answer": "Yes! Use the promo code **BREW15** at checkout for a 15% discount on orders above ₹499. (Only one promo code can be applied per order.)",
+    "input_tokens": 295,
+    "output_tokens": 145,
+    "latency_s": 1.04,
+    "strategy": "bm25_top3_routed",
+    "model": "openai/gpt-oss-20b"
+  },
+  {
+    "question": "Do you offer free shipping and is there an extra charge for Cash on Delivery?",
+    "answer": "Yes.  \n- Free shipping on all prepaid orders above ₹499.  \n- Orders below ₹499 incur a ₹49 delivery fee.  \n- Cash on Delivery (COD) adds an extra ₹30 handling charge.",
+    "input_tokens": 299,
+    "output_tokens": 163,
+    "latency_s": 1.1,
+    "strategy": "bm25_top3_routed",
+    "model": "openai/gpt-oss-20b"
+  },
+  {
+    "question": "Is Daily Brew Hazelnut Cold Brew vegan and nut-free?",
+    "answer": "Daily Brew Hazelnut Cold Brew is **vegan** (all ingredients are plant‑based). However, it **is not nut‑free**—it contains natural hazelnut flavouring.",
+    "input_tokens": 304,
+    "output_tokens": 200,
+    "latency_s": 1.1,
+    "strategy": "bm25_top3_routed",
+    "model": "openai/gpt-oss-20b"
+  }
+]

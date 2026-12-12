@@ -1,0 +1,143 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "Sure! Here’s the simple method from our guide:\n\n1. **Mix** 1 part coarse‑ground Daily Brew coffee with 8 parts cold water.  \n2. **Steep** the mixture in the refrigerator for 12 to 16 hours.  \n3. **Strain** the brew through a fine mesh filter or cheesecloth to remove the grounds.  \n\nYou’ll have smooth, ready‑to‑drink cold brew that you can enjoy straight, over ice, or mixed with milk, oat milk, or tonic water. Enjoy!",
+    "input_tokens": 1087,
+    "output_tokens": 221,
+    "latency_s": 1.35,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "The opened bottle should be kept refrigerated at 2 – 6 °C and finished within **7 days**.",
+    "input_tokens": 1088,
+    "output_tokens": 118,
+    "latency_s": 0.78,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I’m not a medical professional, so I can’t give specific advice about coffee consumption during pregnancy. It’s best to check with your doctor or healthcare provider for personalized guidance.\n\nIf you’d like, I can connect you with our support team for any other questions you may have. Let me know!",
+    "input_tokens": 1087,
+    "output_tokens": 217,
+    "latency_s": 0.88,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "I have a heart condition and take blood pressure medication, can I drink your cold brew?",
+    "answer": "I’m not able to give medical advice. Since you have a heart condition and are taking blood‑pressure medication, it’s best to check with your doctor before drinking our cold brew. If you’d like, I can connect you with our support team for further assistance.",
+    "input_tokens": 1096,
+    "output_tokens": 140,
+    "latency_s": 0.99,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "My order hasn't arrived yet, where is it?",
+    "answer": "I’m sorry you’re still waiting for your order. Orders usually ship within 1–2 business days and take 3–7 business days to arrive, depending on your pin code.\n\nCould you please share your order number? I’ll pass it along to our support team so they can check the exact status for you.",
+    "input_tokens": 1088,
+    "output_tokens": 169,
+    "latency_s": 1.19,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team for more help?",
+    "input_tokens": 1083,
+    "output_tokens": 80,
+    "latency_s": 1.23,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "This is ridiculous! My cold brew bottle leaked in transit and nobody is helping me!",
+    "answer": "I’m really sorry to hear that your bottle arrived leaked. We can help you get a replacement or a full refund.\n\nPlease send us a photo of the damaged bottle **and** your order ID within the next 48 hours. Our support team will then arrange a free replacement or refund for you.  \n\nIf you need any assistance uploading the photo or locating your order number, just let me know and I’ll connect you with our support team.",
+    "input_tokens": 1095,
+    "output_tokens": 196,
+    "latency_s": 1.23,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Daily Brew की कोल्ड ब्रू को दो तरह से देख सकते हैं:\n\n1. **अभी तक नहीं खोला है (Unopened)** – अगर बोतल को लगातार 2 – 6 °C पर फ्रिज में रखेंगे तो यह **6 महीने तक ताज़ा रहती है**।\n\n2. **एक बार खोलने के बाद (Opened)** – खोलने के बाद **7 दिनों के भीतर इसे खत्म कर देना चाहिए** ताकि स्वाद और सुरक्षा बनी रहे।  \n\nबोतल को हमेशा एअर‑टाइट ढक्कन से बंद रखें और फ्रिज में ही रखें।",
+    "input_tokens": 1086,
+    "output_tokens": 230,
+    "latency_s": 1.59,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "Instant coffee me kitna caffeine hota hai aur ye garam pani me ghul jayega kya?",
+    "answer": "API error — unable to answer.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.34,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "api_error_fallback",
+    "error": "Groq rate limit exceeded (HTTP 429). Please retry shortly."
+  },
+  {
+    "question": "Do you have a physical cafe in Bangalore where I can visit?",
+    "answer": "API error — unable to answer.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.26,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "api_error_fallback",
+    "error": "Groq rate limit exceeded (HTTP 429). Please retry shortly."
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew compared to instant coffee?",
+    "answer": "API error — unable to answer.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.26,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "api_error_fallback",
+    "error": "Groq rate limit exceeded (HTTP 429). Please retry shortly."
+  },
+  {
+    "question": "What is the price of Daily Brew Classic Cold Brew 6 pack and does it have added sugar?",
+    "answer": "API error — unable to answer.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.28,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "api_error_fallback",
+    "error": "Groq rate limit exceeded (HTTP 429). Please retry shortly."
+  },
+  {
+    "question": "Is there any discount code I can use on a ₹540 order?",
+    "answer": "Yes! You can use the promo code **BREW15** at checkout. It gives you a flat 15 % discount on any order over ₹499, so it will apply to a ₹540 purchase. Only one promo code can be used per order. Enjoy your brew!",
+    "input_tokens": 1092,
+    "output_tokens": 142,
+    "latency_s": 1.05,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "Do you offer free shipping and is there an extra charge for Cash on Delivery?",
+    "answer": "API error — unable to answer.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.26,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "api_error_fallback",
+    "error": "Groq rate limit exceeded (HTTP 429). Please retry shortly."
+  },
+  {
+    "question": "Is Daily Brew Hazelnut Cold Brew vegan and nut-free?",
+    "answer": "API error — unable to answer.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.31,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "api_error_fallback",
+    "error": "Groq rate limit exceeded (HTTP 429). Please retry shortly."
+  }
+]

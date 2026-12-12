@@ -3,9 +3,8 @@ import glob
 import json
 import os
 import time
-from pathlib import Path
 
-from brew_buddy.groq_client import ROOT_DIR, call_groq_chat
+from brew_buddy.groq_client import DEFAULT_BASELINE_MODEL, ROOT_DIR, GroqClientError, call_groq_chat
 
 
 def load_kb():
@@ -29,21 +28,36 @@ def call_llm(system, user):
     """Plug in your provider here (Claude, OpenAI, Gemini, Groq...).
     Must return: (answer_text, input_tokens, output_tokens).
     Most provider responses include token usage; use those numbers."""
-    model = os.getenv("GROQ_BASELINE_MODEL", "llama-3.3-70b-versatile")
+    model = os.getenv("GROQ_BASELINE_MODEL", DEFAULT_BASELINE_MODEL)
     return call_groq_chat(system=system, user=user, model=model)
 
 
 def answer(question):
     kb = load_kb()
+    model = os.getenv("GROQ_BASELINE_MODEL", DEFAULT_BASELINE_MODEL)
     start = time.time()
-    text, tok_in, tok_out = call_llm(SYSTEM_PROMPT.format(kb=kb), question)
-    return {
-        "question": question,
-        "answer": text,
-        "input_tokens": tok_in,
-        "output_tokens": tok_out,
-        "latency_s": round(time.time() - start, 2),
-    }
+    try:
+        text, tok_in, tok_out = call_llm(SYSTEM_PROMPT.format(kb=kb), question)
+        return {
+            "question": question,
+            "answer": text,
+            "input_tokens": tok_in,
+            "output_tokens": tok_out,
+            "latency_s": round(time.time() - start, 2),
+            "model": model,
+            "strategy": "full_kb_baseline",
+        }
+    except GroqClientError as exc:
+        return {
+            "question": question,
+            "answer": "API error — unable to answer.",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_s": round(time.time() - start, 2),
+            "model": model,
+            "strategy": "api_error_fallback",
+            "error": str(exc),
+        }
 
 
 if __name__ == "__main__":

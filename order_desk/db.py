@@ -2,6 +2,7 @@
 
 import csv
 import sqlite3
+from contextlib import contextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -12,10 +13,14 @@ DATA_DIR = ROOT_DIR / "data"
 DB_PATH = DATA_DIR / "order_desk.db"
 
 
-def get_connection() -> sqlite3.Connection:
+@contextmanager
+def get_connection():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
-    return conn
+    try:
+        yield conn
+    finally:
+        conn.close()
 
 
 def init_db(force_reload: bool = False) -> None:

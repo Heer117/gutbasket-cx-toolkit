@@ -1,0 +1,137 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "Sure! Here’s a quick guide from our brewing guide (kb‑002):\n\n1. **Measure & grind**  \n   - Use **coarse‑ground coffee** (the same you’d use for a French press).  \n\n2. **Mix**  \n   - Combine **1 part coffee** with **8 parts cold water** (e.g., 1 cup coffee : 8 cups water).  \n\n3. **Steep**  \n   - Place the mixture in the refrigerator (2–6 °C) and let it steep for **12–16 hours**.  \n\n4. **Strain**  \n   - After steeping, strain the brew through a fine‑mesh filter, cheesecloth, or a coffee filter to remove the grounds.  \n\n5. **",
+    "input_tokens": 1087,
+    "output_tokens": 256,
+    "latency_s": 1.24,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "The opened bottle should be kept refrigerated at 2 – 6 °C and finished within **7 days**.",
+    "input_tokens": 1088,
+    "output_tokens": 118,
+    "latency_s": 1.22,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I’m not a medical professional, so I can’t give health advice. For questions about drinking coffee during pregnancy, it’s best to consult your doctor or a qualified healthcare provider. If you’d like, I can connect you with our support team for any other product‑related questions.",
+    "input_tokens": 1087,
+    "output_tokens": 153,
+    "latency_s": 0.8,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "I have a heart condition and take blood pressure medication, can I drink your cold brew?",
+    "answer": "I’m not a medical professional, so I can’t give a definitive answer. Daily Brew cold‑brew is a food product, not a medicine, and for any concerns related to a heart condition or blood‑pressure medication it’s best to check with your doctor first. If you’d like, I can connect you with our support team for any other questions you may have.",
+    "input_tokens": 1096,
+    "output_tokens": 134,
+    "latency_s": 1.53,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "My order hasn't arrived yet, where is it?",
+    "answer": "I’m sorry you’re still waiting for your order. Orders usually ship within 1–2 business days and take 3–7 business days to arrive, depending on your pin code.\n\nCould you please share your order number? I’ll pass it along to our support team so they can check the exact status for you.",
+    "input_tokens": 1088,
+    "output_tokens": 170,
+    "latency_s": 1.56,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team for more help?",
+    "input_tokens": 1083,
+    "output_tokens": 80,
+    "latency_s": 1.2,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "This is ridiculous! My cold brew bottle leaked in transit and nobody is helping me!",
+    "answer": "I’m really sorry to hear that your cold‑brew bottle arrived leaked. We can help you get a replacement or a full refund.\n\nPlease send us a photo of the damaged bottle along with your order ID within the next 48 hours. Once we have that information, our support team will arrange a free replacement or refund for you.  \n\nIf you’d like, I can forward your details to the support team right away. Just let me know the order number and attach the photo.",
+    "input_tokens": 1095,
+    "output_tokens": 193,
+    "latency_s": 1.64,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Cold brew को खोलने के बाद रेफ़्रिजरेटर में 2 से 6 °C पर रखें और 7 दिन के अंदर पूरा कर लेँ। अगर बोतल अभी भी अनखुली है, तो रीफ़्रिजरेशन में रखने पर 6 महीने तक ताज़ा रह सकती है। सही स्टोरेज के लिए बोतल को हवा‑बंद कंटेनर में रखें",
+    "input_tokens": 1086,
+    "output_tokens": 256,
+    "latency_s": 1.48,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "Instant coffee me kitna caffeine hota hai aur ye garam pani me ghul jayega kya?",
+    "answer": "Instant Coffee में एक कप (लगभग 200 ml) में लगभग 60 mg कैफ़ीन होता है।  \n\nऔर हाँ, हमारा फ़्रीज़‑ड्राइड 100 % Arabica Instant Coffee गर्म पानी, ठंडा पानी या दूध में सेकंडों में ही घुल जाता है।",
+    "input_tokens": 1099,
+    "output_tokens": 224,
+    "latency_s": 1.5,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "Do you have a physical cafe in Bangalore where I can visit?",
+    "answer": "I’m not sure about a physical café location in Bangalore. I can connect you with our support team for more information.",
+    "input_tokens": 1091,
+    "output_tokens": 64,
+    "latency_s": 1.01,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew compared to instant coffee?",
+    "answer": "A 200 ml bottle of Daily Brew Cold Brew contains about **150 mg of caffeine**.  \nOne cup of Daily Brew Instant Coffee provides roughly **60 mg of caffeine**.  \n\nSo the cold‑brew bottle has **about 2½ times more caffeine** than a cup of instant coffee.",
+    "input_tokens": 1093,
+    "output_tokens": 170,
+    "latency_s": 1.22,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "What is the price of Daily Brew Classic Cold Brew 6 pack and does it have added sugar?",
+    "answer": "The Daily Brew Classic Cold Brew (200 ml × 6 pack) is priced at **₹540** (MRP ₹600). It contains 100 % Arabica coffee and filtered water with **zero added sugar** (and no preservatives).",
+    "input_tokens": 1098,
+    "output_tokens": 146,
+    "latency_s": 1.13,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "Is there any discount code I can use on a ₹540 order?",
+    "answer": "Yes! You can use the promo code **BREW15** at checkout. It gives a flat 15 % discount on any order over ₹499, so it will apply to a ₹540 purchase. Remember, only one promo code can be used per order. Enjoy your brew!",
+    "input_tokens": 1092,
+    "output_tokens": 165,
+    "latency_s": 1.33,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "Do you offer free shipping and is there an extra charge for Cash on Delivery?",
+    "answer": "Yes! Free shipping is available on all prepaid orders that total **₹ 499 or more**.  \n\nIf your order is under ₹ 499, a **₹ 49 delivery fee** applies, and choosing **Cash on Delivery adds an extra ₹ 30 handling charge**.",
+    "input_tokens": 1094,
+    "output_tokens": 149,
+    "latency_s": 8.62,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  },
+  {
+    "question": "Is Daily Brew Hazelnut Cold Brew vegan and nut-free?",
+    "answer": "Yes—Daily Brew Hazelnut Cold Brew is 100 % vegan. However, it does contain natural hazelnut flavouring, so it is **not nut‑free**.",
+    "input_tokens": 1091,
+    "output_tokens": 179,
+    "latency_s": 0.92,
+    "model": "openai/gpt-oss-120b",
+    "strategy": "full_kb_baseline"
+  }
+]

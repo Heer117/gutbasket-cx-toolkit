@@ -14,7 +14,13 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from brew_buddy.groq_client import ROOT_DIR, call_groq_chat
+from brew_buddy.groq_client import (
+    DEFAULT_BASELINE_MODEL,
+    DEFAULT_FAST_MODEL,
+    ROOT_DIR,
+    GroqClientError,
+    call_groq_chat,
+)
 
 CACHE_PATH = ROOT_DIR / "brew_buddy" / "cache.json"
 
@@ -52,7 +58,7 @@ HINGLISH_SYNONYMS = {
 
 ORDER_STATUS_PATTERNS = [
     r"\bwhere is my order\b",
-    r"\border hasn'?t arrived\b",
+    r"\border (?:hasn'?t|has not) arrived\b",
     r"\btrack(ing)? (my )?order\b",
     r"\border status\b",
     r"\bdelivery status\b",
@@ -60,11 +66,26 @@ ORDER_STATUS_PATTERNS = [
     r"\border kab aayega\b",
 ]
 
-COMPLEX_QUERY_KEYWORDS = {
+MEDICAL_KEYWORDS = {
     "pregnant", "pregnancy", "heart", "medication", "medicine", "doctor",
-    "blood pressure", "allergy", "leaked", "damaged", "broken", "refund",
+    "blood pressure", "diabetes", "nursing", "breastfeeding", "bp",
+}
+
+COMPLEX_QUERY_KEYWORDS = MEDICAL_KEYWORDS | {
+    "allergy", "leaked", "damaged", "broken", "refund",
     "ridiculous", "worst", "terrible", "angry", "complaint",
 }
+
+OFF_TOPIC_FALLBACK = (
+    "I'm not sure about that — I can only answer questions about Daily Brew coffee, "
+    "brewing, storage, offers, and orders using our knowledge base. "
+    "Would you like me to connect you with our support team?"
+)
+
+API_ERROR_FALLBACK = (
+    "Sorry, I'm having trouble connecting to my assistant service right now. "
+    "Please try again in a moment or reach out to our support team for help."
+)
 
 
 STOPWORDS = {
@@ -141,11 +162,16 @@ def is_order_status_query(question: str) -> bool:
     return any(re.search(pat, q) for pat in ORDER_STATUS_PATTERNS)
 
 
+def is_medical_query(question: str) -> bool:
+    q = question.lower()
+    return any(kw in q for kw in MEDICAL_KEYWORDS)
+
+
 def choose_model(question: str) -> str:
     q = question.lower()
     if any(kw in q for kw in COMPLEX_QUERY_KEYWORDS):
-        return os.getenv("GROQ_BASELINE_MODEL", "llama-3.3-70b-versatile")
-    return os.getenv("GROQ_FAST_MODEL", "llama-3.1-8b-instant")
+        return os.getenv("GROQ_BASELINE_MODEL", DEFAULT_BASELINE_MODEL)
+    return os.getenv("GROQ_FAST_MODEL", DEFAULT_FAST_MODEL)
 
 
 def _normalize_question(question: str) -> str:
@@ -200,21 +226,52 @@ def answer(question: str, use_cache: bool = True) -> dict:
             _save_cache(cache)
         return result
 
-    # 3. BM25 Retrieval (top-3 KB entries)
+    # 3. BM25 Retrieval (top-3 KB entries) + Medical safety guarantee
     entries = load_kb_entries()
     top_entries, top_score = retrieve_top_k(question, entries, k=3)
-    if top_entries:
-        context = "\n".join(e["raw"] for e in top_entries)
-    else:
-        context = "No matching knowledge base entry found."
+    if is_medical_query(question):
+        safety_entry = next((e for e in entries if e["id"] == "kb-003"), None)
+        if safety_entry and all(e["id"] != "kb-003" for e in top_entries):
+            top_entries = [safety_entry] + top_entries[:2]
 
-    # 4. Model routing
+    # 4. Off-topic / no-match short-circuit (avoids hallucination & saves tokens)
+    if not top_entries:
+        result = {
+            "question": question,
+            "answer": OFF_TOPIC_FALLBACK,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_s": round(time.time() - start, 4),
+            "strategy": "no_kb_match_fallback",
+            "model": "none",
+        }
+        if use_cache:
+            cache = _load_cache()
+            cache[norm_q] = {"answer": OFF_TOPIC_FALLBACK}
+            _save_cache(cache)
+        return result
+
+    context = "\n".join(e["raw"] for e in top_entries)
+
+    # 5. Model routing + graceful API failure handling
     model = choose_model(question)
-    text, tok_in, tok_out = call_groq_chat(
-        system=CONCISE_SYSTEM_PROMPT.format(context=context),
-        user=question,
-        model=model,
-    )
+    try:
+        text, tok_in, tok_out = call_groq_chat(
+            system=CONCISE_SYSTEM_PROMPT.format(context=context),
+            user=question,
+            model=model,
+        )
+    except GroqClientError as exc:
+        return {
+            "question": question,
+            "answer": API_ERROR_FALLBACK,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_s": round(time.time() - start, 4),
+            "strategy": "api_error_fallback",
+            "model": model,
+            "error": str(exc),
+        }
 
     if use_cache:
         cache = _load_cache()

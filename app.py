@@ -37,6 +37,11 @@ def serve_index():
     return FileResponse(STATIC_DIR / "index.html")
 
 
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
 @app.get("/api/stats")
 def api_stats():
     return db.get_stats()
